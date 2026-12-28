@@ -1,0 +1,180 @@
+/* SIM Energy: strona tymczasowa „w przebudowie” (simenergy.pl).
+   Czcionki są na naszym serwerze (/fonts), bez Google Fonts: nic nie wysyła danych odwiedzających do Google (RODO).
+   Literata i Schibsted Grotesk: licencja SIL Open Font License 1.1 (pliki OFL-*.txt w /fonts). */
+
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("fonts/literata-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("fonts/literata-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/schibsted-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --tlo: #0F3A33;
+  --jasny: #EEF3EE;
+  --przygaszony: #A8BFB6;
+  --linia: #2E5C53;
+  --siatka: #24524A;
+  --cena: #CB9317;
+  --zuzycie: #25AEA7;
+  --pasmo: rgba(238, 243, 238, 0.05);
+  --naglowki: "Literata", Georgia, serif;
+  --tekst: "Schibsted Grotesk", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--tekst);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  background: var(--tlo);
+  color: var(--jasny);
+  -webkit-font-smoothing: antialiased;
+}
+.strona {
+  max-width: 72rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 2rem clamp(1.25rem, 5vw, 4rem) 2rem;
+  display: flex;
+  flex-direction: column;
+}
+.znak { font-family: var(--naglowki); font-size: 1.2rem; font-weight: 600; letter-spacing: 0.01em; }
+
+.wstep { padding: clamp(3rem, 9vh, 6rem) 0 2.5rem; max-width: 46rem; }
+h1 {
+  font-family: var(--naglowki);
+  font-size: clamp(2.5rem, 5.8vw, 4.4rem);
+  line-height: 1.07;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 72;
+}
+.lead { margin-top: 1.4rem; max-width: 34rem; font-size: clamp(1.125rem, 2vw, 1.3rem); color: var(--przygaszony); }
+
+/* ---------- Wykres ---------- */
+.wykres { margin: 0; }
+.wykres-opis { font-size: 0.9375rem; color: var(--przygaszony); }
+.wykres-opis strong { color: var(--jasny); font-weight: 500; }
+
+.plotno { position: relative; margin-top: 1.25rem; outline: none; touch-action: pan-y; }
+.plotno:focus-visible { box-shadow: 0 0 0 2px var(--tlo), 0 0 0 4px var(--cena); border-radius: 4px; }
+
+.panel + .panel { margin-top: 1.5rem; }
+.panel-tytul { font-size: 0.875rem; color: var(--jasny); }
+.panel-tytul span { color: var(--przygaszony); }
+.klucz { flex: none; display: inline-block; width: 1.1rem; height: 2px; border-radius: 1px; background: var(--k); vertical-align: middle; }
+.panel-tytul .klucz { margin-right: 0.5rem; }
+
+.pole { position: relative; margin-top: 1.1rem; }
+.etykiety-pasm + .pole { margin-top: 0.3rem; }
+.pole.cena { height: 11rem; }
+.pole.zuzycie { height: 6rem; }
+.pole svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.siatka line { stroke: var(--siatka); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.siatka line.zero { stroke: var(--linia); }
+.seria { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.seria.cena { stroke: var(--cena); }
+.seria.zuzycie { stroke: var(--zuzycie); }
+.wypelnienie { fill: var(--zuzycie); opacity: 0.12; stroke: none; }
+.dane { animation: odslon 1.6s cubic-bezier(.3,.6,.25,1) both; }
+@keyframes odslon { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.pasmo { position: absolute; top: 0; bottom: 0; background: var(--pasmo); }
+.etykiety-pasm { position: relative; height: 1.1rem; margin-top: 0.5rem; }
+.etykiety-pasm span {
+  position: absolute; top: 0; padding-left: 0.4rem;
+  border-left: 1px solid var(--przygaszony);
+  font-size: 0.75rem; line-height: 1.1rem; color: var(--przygaszony); white-space: nowrap;
+}
+.etykiety-pasm b { font-weight: 400; }
+.etykiety-pasm .krotki { display: none; }
+.podzialka {
+  position: absolute; left: 0; transform: translateY(-100%);
+  padding: 0 0.3rem 2px 0;
+  background: var(--tlo);
+  line-height: 1.2;
+  font-size: 0.75rem; color: var(--przygaszony); font-variant-numeric: tabular-nums;
+}
+
+.os { position: relative; height: 1.4rem; margin-top: 0.4rem; font-size: 0.75rem; color: var(--przygaszony); font-variant-numeric: tabular-nums; }
+.os span { position: absolute; top: 0; transform: translateX(-50%); }
+.os span:first-child { transform: none; }
+.os span:last-child { transform: translateX(-100%); }
+
+/* warstwa wskazywania: pionowa linia i dymek */
+.celownik { position: absolute; top: 0; bottom: 1.8rem; width: 1px; background: var(--przygaszony); opacity: 0; pointer-events: none; }
+.dymek {
+  position: absolute; top: 0; min-width: 11rem;
+  padding: 0.6rem 0.75rem;
+  background: #0A2B26; border: 1px solid var(--linia); border-radius: 6px;
+  font-size: 0.8125rem; line-height: 1.35;
+  opacity: 0; pointer-events: none;
+}
+.plotno.aktywne .celownik, .plotno.aktywne .dymek { opacity: 1; }
+.dymek .godzina { color: var(--przygaszony); }
+.dymek .wiersz { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.3rem; }
+.dymek .wiersz strong { font-weight: 700; font-variant-numeric: tabular-nums; }
+.dymek .wiersz span:last-child { color: var(--przygaszony); }
+
+.wykres figcaption { margin-top: 1rem; max-width: 44rem; font-size: 0.9375rem; color: var(--przygaszony); }
+.tabela { margin-top: 0.75rem; font-size: 0.875rem; color: var(--przygaszony); }
+.tabela summary { cursor: pointer; width: fit-content; }
+.tabela summary:focus-visible { outline: 2px solid var(--cena); outline-offset: 3px; border-radius: 2px; }
+.tabela table { margin-top: 0.75rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tabela th, .tabela td { padding: 0.2rem 1.25rem 0.2rem 0; text-align: right; border-bottom: 1px solid var(--siatka); }
+.tabela th:first-child, .tabela td:first-child { text-align: left; }
+.tabela th { color: var(--jasny); font-weight: 500; }
+
+/* ---------- Oferta ---------- */
+.oferta { margin-top: clamp(3rem, 8vh, 5rem); padding-top: 2rem; border-top: 1px solid var(--linia); }
+.oferta h2 { font-family: var(--naglowki); font-size: 1.5rem; font-weight: 500; }
+.filary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 1.25rem; }
+.filary h3 { font-family: var(--naglowki); font-size: 1.0625rem; font-weight: 600; }
+.filary ul { list-style: none; margin-top: 0.45rem; color: var(--przygaszony); }
+.filary li + li { margin-top: 0.2rem; }
+
+footer { margin-top: auto; padding-top: 3.5rem; font-size: 0.8125rem; color: var(--przygaszony); }
+footer p + p { margin-top: 0.2rem; }
+
+@media (max-width: 760px) {
+  .filary { grid-template-columns: 1fr; gap: 1.25rem; }
+  .os span.co3 { display: none; }
+  .pole.cena { height: 9rem; }
+  .etykiety-pasm .dlugi { display: none; }
+  .etykiety-pasm .krotki { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dane { animation: none; }
+}
+
+/* ---------- Strona 404 ---------- */
+.brak { padding: clamp(3rem, 12vh, 8rem) 0 2rem; max-width: 40rem; }
+.brak a { color: var(--jasny); text-decoration: underline; text-decoration-color: var(--cena); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.brak a:focus-visible { outline: 2px solid var(--cena); outline-offset: 3px; border-radius: 2px; }
+.brak .lead a { color: inherit; }

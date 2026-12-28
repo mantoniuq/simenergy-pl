@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SIM Energy – strona w przebudowie</title>
+<meta name="description" content="SIM Energy pomaga firmom płacić mniej za energię: zakup energii i gazu, PPA, fotowoltaika, magazyny energii, DSR, audyty i doradztwo. Strona jest w przebudowie.">
+<meta name="theme-color" content="#0F3A33">
+<link rel="canonical" href="https://simenergy.pl/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="SIM Energy">
+<meta property="og:title" content="SIM Energy – strona w przebudowie">
+<meta property="og:description" content="Pomagamy firmom płacić mniej za energię. Nowa strona będzie gotowa wkrótce.">
+<meta property="og:url" content="https://simenergy.pl/">
+<link rel="preload" href="fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="wykres.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SIM Energy",
+  "legalName": "SIM Energy sp. z o.o.",
+  "url": "https://simenergy.pl/",
+  "taxID": "9512618765",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "al. Rzeczypospolitej 12/46",
+    "postalCode": "02-972",
+    "addressLocality": "Warszawa",
+    "addressCountry": "PL"
+  }
+}
+</script>
+</head>
+<body>
+<div class="strona">
+  <header>
+    <div class="znak">SIM Energy</div>
+  </header>
+
+  <main>
+    <section class="wstep">
+      <h1>Przebudowujemy stronę. Działamy jak zwykle.</h1>
+      <p class="lead">Pomagamy firmom płacić mniej za energię. Nowa strona będzie gotowa wkrótce.</p>
+    </section>
+
+    <figure class="wykres">
+      <p class="wykres-opis"><strong>Przykładowa doba zakładu pracującego na dwie zmiany</strong>, słoneczny dzień. Dane poglądowe.</p>
+
+      <div class="plotno" tabindex="0" role="group" aria-label="Wykres: cena energii i zużycie zakładu w kolejnych godzinach doby. Strzałki w lewo i w prawo zmieniają godzinę.">
+        <div class="panel">
+          <div class="panel-tytul"><i class="klucz" style="--k: var(--cena)"></i>Cena energii na rynku hurtowym <span>zł/MWh</span></div>
+          <div class="etykiety-pasm" aria-hidden="true">
+            <span style="left: 41.667%"><b class="dlugi">najtaniej: dużo energii ze słońca</b><b class="krotki">najtaniej</b></span>
+            <span style="left: 70.833%">najdrożej</span>
+          </div>
+          <div class="pole cena">
+            <div class="pasmo" style="left: 41.667%; width: 25%"></div>
+            <div class="pasmo" style="left: 70.833%; width: 16.667%"></div>
+            <svg viewBox="0 0 24 800" preserveAspectRatio="none" aria-hidden="true">
+              <g class="siatka">
+                <line x1="0" x2="24" y1="0" y2="0"/>
+                <line x1="0" x2="24" y1="200" y2="200"/>
+                <line x1="0" x2="24" y1="400" y2="400"/>
+                <line x1="0" x2="24" y1="600" y2="600"/>
+                <line class="zero" x1="0" x2="24" y1="800" y2="800"/>
+              </g>
+              <path class="seria cena dane" d="M0 380H1V400H2V410H3V415H4V410H5V380H6V320H7V260H8V300H9V380H10V470H11V540H12V580H13V570H14V520H15V440H16V330H17V200H18V100H19V80H20V160H21V240H22V300H23V350H24"/>
+            </svg>
+            <span class="podzialka" style="top: 0%">800</span>
+            <span class="podzialka" style="top: 25%">600</span>
+            <span class="podzialka" style="top: 50%">400</span>
+            <span class="podzialka" style="top: 75%">200</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-tytul"><i class="klucz" style="--k: var(--zuzycie)"></i>Zużycie energii przez zakład <span>% mocy szczytowej</span></div>
+          <div class="pole zuzycie">
+            <div class="pasmo" style="left: 41.667%; width: 25%"></div>
+            <div class="pasmo" style="left: 70.833%; width: 16.667%"></div>
+            <svg viewBox="0 -8 24 108" preserveAspectRatio="none" aria-hidden="true">
+              <g class="siatka">
+                <line x1="0" x2="24" y1="0" y2="0"/>
+                <line x1="0" x2="24" y1="50" y2="50"/>
+                <line class="zero" x1="0" x2="24" y1="100" y2="100"/>
+              </g>
+              <g class="dane">
+                <path class="wypelnienie" d="M0 70H1V71H2V72H3V72H4V70H5V60H6V22H7V8H8V4H9V2H10V1H11V3H12V7H13V5H14V12H15V8H16V6H17V7H18V8H19V10H20V14H21V30H22V58H23V67H24V100H0Z"/>
+                <path class="seria zuzycie" d="M0 70H1V71H2V72H3V72H4V70H5V60H6V22H7V8H8V4H9V2H10V1H11V3H12V7H13V5H14V12H15V8H16V6H17V7H18V8H19V10H20V14H21V30H22V58H23V67H24"/>
+              </g>
+            </svg>
+            <span class="podzialka" style="top: 7.407%">100%</span>
+            <span class="podzialka" style="top: 53.704%">50%</span>
+          </div>
+        </div>
+
+        <div class="os" aria-hidden="true">
+          <span style="left: 0%">0:00</span>
+          <span class="co3" style="left: 12.5%">3:00</span>
+          <span style="left: 25%">6:00</span>
+          <span class="co3" style="left: 37.5%">9:00</span>
+          <span style="left: 50%">12:00</span>
+          <span class="co3" style="left: 62.5%">15:00</span>
+          <span style="left: 75%">18:00</span>
+          <span class="co3" style="left: 87.5%">21:00</span>
+          <span style="left: 100%">24:00</span>
+        </div>
+
+        <div class="celownik" aria-hidden="true"></div>
+        <div class="dymek" aria-live="polite">
+          <div class="godzina"></div>
+          <div class="wiersz"><i class="klucz" style="--k: var(--cena)"></i><strong data-pole="cena"></strong><span>cena</span></div>
+          <div class="wiersz"><i class="klucz" style="--k: var(--zuzycie)"></i><strong data-pole="zuzycie"></strong><span>zużycie</span></div>
+        </div>
+      </div>
+
+      <figcaption>
+        Energia jest najtańsza w południe, gdy dużo jej dają elektrownie słoneczne, i najdroższa wieczorem. Zakład pracuje wtedy pełną mocą, więc najwięcej płaci za te godziny. Własna fotowoltaika, magazyn energii, przesunięcie części zużycia na tańsze godziny albo DSR obniżają ten koszt.
+      </figcaption>
+
+      <details class="tabela">
+        <summary>Dane wykresu w tabeli</summary>
+        <table>
+          <thead><tr><th>Godzina</th><th>Cena, zł/MWh</th><th>Zużycie, % mocy szczytowej</th></tr></thead>
+          <tbody>
+            <tr><td>0:00–1:00</td><td>420</td><td>30</td></tr>
+            <tr><td>1:00–2:00</td><td>400</td><td>29</td></tr>
+            <tr><td>2:00–3:00</td><td>390</td><td>28</td></tr>
+            <tr><td>3:00–4:00</td><td>385</td><td>28</td></tr>
+            <tr><td>4:00–5:00</td><td>390</td><td>30</td></tr>
+            <tr><td>5:00–6:00</td><td>420</td><td>40</td></tr>
+            <tr><td>6:00–7:00</td><td>480</td><td>78</td></tr>
+            <tr><td>7:00–8:00</td><td>540</td><td>92</td></tr>
+            <tr><td>8:00–9:00</td><td>500</td><td>96</td></tr>
+            <tr><td>9:00–10:00</td><td>420</td><td>98</td></tr>
+            <tr><td>10:00–11:00</td><td>330</td><td>99</td></tr>
+            <tr><td>11:00–12:00</td><td>260</td><td>97</td></tr>
+            <tr><td>12:00–13:00</td><td>220</td><td>93</td></tr>
+            <tr><td>13:00–14:00</td><td>230</td><td>95</td></tr>
+            <tr><td>14:00–15:00</td><td>280</td><td>88</td></tr>
+            <tr><td>15:00–16:00</td><td>360</td><td>92</td></tr>
+            <tr><td>16:00–17:00</td><td>470</td><td>94</td></tr>
+            <tr><td>17:00–18:00</td><td>600</td><td>93</td></tr>
+            <tr><td>18:00–19:00</td><td>700</td><td>92</td></tr>
+            <tr><td>19:00–20:00</td><td>720</td><td>90</td></tr>
+            <tr><td>20:00–21:00</td><td>640</td><td>86</td></tr>
+            <tr><td>21:00–22:00</td><td>560</td><td>70</td></tr>
+            <tr><td>22:00–23:00</td><td>500</td><td>42</td></tr>
+            <tr><td>23:00–24:00</td><td>450</td><td>33</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </figure>
+
+    <section class="oferta">
+      <h2>Czym się zajmujemy</h2>
+      <div class="filary">
+        <div>
+          <h3>Kupuj energię taniej</h3>
+          <ul><li>Zakup energii i gazu</li><li>Umowy PPA z OZE</li></ul>
+        </div>
+        <div>
+          <h3>Wytwarzaj i magazynuj</h3>
+          <ul><li>Fotowoltaika dla firm</li><li>Magazyny energii (BESS)</li></ul>
+        </div>
+        <div>
+          <h3>Oszczędzaj na elastyczności</h3>
+          <ul><li>DSR: wynagrodzenie za redukcję poboru</li><li>Audyty i doradztwo</li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>SIM Energy sp. z o.o., al. Rzeczypospolitej 12/46, 02-972 Warszawa</p>
+    <p>Sąd Rejonowy dla m.st. Warszawy w Warszawie, XIII Wydział Gospodarczy KRS, KRS 0001165582, NIP 9512618765, REGON 541357795, kapitał zakładowy 5&nbsp;000&nbsp;zł</p>
+  </footer>
+</div>
+
+</body>
+</html>
